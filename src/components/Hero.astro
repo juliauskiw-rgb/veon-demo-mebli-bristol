@@ -1,0 +1,189 @@
+---
+import { Image } from "astro:assets";
+import Icon from "./Icon.astro";
+import { heroItem, phone, viber, uah, off, showrooms } from "../data/site";
+const h1 = "Меблі 44 виробників — у Львові та з доставкою по Україні";
+---
+<section id="hero" class="hero" data-rec="R-101,M-R002" aria-labelledby="hero-title">
+  <div class="container">
+    <div class="plan">
+      <span class="plan__wall plan__wall--t" aria-hidden="true"></span>
+      <span class="plan__wall plan__wall--r" aria-hidden="true"></span>
+      <span class="plan__wall plan__wall--b" aria-hidden="true"></span>
+      <span class="plan__wall plan__wall--l" aria-hidden="true"></span>
+
+      <div class="room room--main">
+        <h1 id="hero-title">{h1.replace(" —", " —")}</h1>
+        <div class="hero__cta" data-rec="R-103">
+          <a class="btn btn--primary" href={phone.href}>
+            <Icon name="phone" />
+            <span>Подзвонити<span class="hero__cta-num num"> {phone.label}</span></span>
+          </a>
+          <a class="btn" href={viber.href}>
+            <Icon name="viber" />
+            <span><span class="hero__cta-long">Написати у </span>Viber</span>
+          </a>
+        </div>
+        <p class="hero__lead">Обирайте меблі для кожної кімнати, дивіться їх наживо у двох шоурумах і уточнюйте наявність у менеджера телефоном чи у Viber.</p>
+        <a class="link hero__rooms" href="#catalog" data-rec="R-102">Оберіть кімнату<Icon name="arrow-down" /></a>
+        <span class="door door--bottom door--outer" style="--door-at: 64px" aria-hidden="true"></span>
+      </div>
+
+      <a class="room room--sale" href="#sale" aria-label={`Розпродаж зі складу до −42%. ${heroItem.name}: ${uah(heroItem.price)} замість ${uah(heroItem.old)}. Перейти до розпродажу`}>
+        <span class="sale-room__head">Розпродаж зі складу до</span>
+        <span class="sale-room__mega num">−42%</span>
+        <span class="plate">
+          <span class="plate__img" data-rec="R-112">
+            <Image src={heroItem.image} alt={heroItem.alt} width={640} widths={[240, 360, 480, 640]} sizes="(min-width: 1024px) 240px, (min-width: 768px) 30vw, 42vw" format="webp" quality={72} loading="eager" fetchpriority="high" />
+          </span>
+          <span class="plate__text">
+            <span class="plate__name">{heroItem.name}</span>
+            <span class="plate__price num">{uah(heroItem.price)}</span>
+            <span class="plate__old num"><s>{uah(heroItem.old)}</s> <span class="plate__off">−{off(heroItem.price, heroItem.old)}%</span></span>
+          </span>
+        </span>
+      </a>
+
+      <a class="room room--small room--showrooms" href="#showrooms" data-rec="R-104">
+        <span class="room__floor" aria-hidden="true"></span>
+        <span class="room__title">Два шоуруми</span>
+        <span class="room__lines">
+          {showrooms.map((s) => <span>{s.short}</span>)}
+        </span>
+        <span class="door door--bottom" aria-hidden="true"></span>
+      </a>
+
+      <a class="room room--small room--delivery" href="#delivery" data-rec="R-110">
+        <span class="room__floor" aria-hidden="true"></span>
+        <span class="room__title">Доставка по Україні</span>
+        <span class="room__lines"><span>Львівщина — нашим транспортом</span><span>Україна — самовивіз у вашому місті</span></span>
+        <span class="door door--bottom" aria-hidden="true"></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero { padding-block: var(--s-2) var(--s-8); }
+  .plan {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas:
+      "main main"
+      "sale show"
+      "deli deli";
+  }
+
+  /* Outer walls 4px, drawn from the corners */
+  .plan__wall { position: absolute; z-index: 3; background: var(--color-wall); pointer-events: none; }
+  .plan__wall--t, .plan__wall--b { left: 0; right: 0; height: var(--wall-outer); }
+  .plan__wall--l, .plan__wall--r { top: 0; bottom: 0; width: var(--wall-outer); }
+  .plan__wall--t { top: 0; transform-origin: left; }
+  .plan__wall--b { bottom: 0; transform-origin: right; }
+  .plan__wall--l { left: 0; transform-origin: bottom; }
+  .plan__wall--r { right: 0; transform-origin: top; }
+  .plan__wall--t, .plan__wall--b { animation: draw-x var(--dur-draw) var(--ease-out) both; }
+  .plan__wall--l, .plan__wall--r { animation: draw-y var(--dur-draw) var(--ease-out) both; }
+
+  /* Every room draws its own top and left inner wall (2px); the outer frame covers the edges. */
+  .room { position: relative; min-width: 0; padding: var(--s-3) var(--s-2); text-decoration: none; color: var(--color-text); }
+  .room::before, .room::after { content: ""; position: absolute; z-index: 2; background: var(--color-wall); pointer-events: none; }
+  .room::before { top: calc(var(--wall) / -2); left: 0; right: 0; height: var(--wall); transform-origin: left; animation: draw-x var(--dur-draw) var(--ease-out) 120ms both; }
+  .room::after { left: calc(var(--wall) / -2); top: 0; bottom: 0; width: var(--wall); transform-origin: top; animation: draw-y var(--dur-draw) var(--ease-out) 120ms both; }
+
+  @keyframes draw-x { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  @keyframes draw-y { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+
+  /* Main room */
+  .room--main { grid-area: main; display: flex; flex-direction: column; align-items: flex-start; gap: var(--s-2); padding: var(--s-4) var(--s-2) var(--s-3); }
+  .room--main h1 { text-wrap: balance; font-size: var(--fs-h1); font-weight: 800; line-height: var(--lh-tight); letter-spacing: -0.015em; max-width: 13ch; }
+  .hero__cta { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-1); width: 100%; }
+  .hero__cta .btn { padding-inline: .75rem; }
+  .hero__cta-num, .hero__cta-long { display: none; }
+  .hero__lead { font-size: var(--fs-16); color: var(--color-text); max-width: 46ch; }
+  .hero__rooms { margin-top: calc(var(--s-1) * -1); }
+
+  /* Coral sale room */
+  .room--sale {
+    grid-area: sale; display: flex; flex-direction: column; gap: var(--s-1);
+    background: var(--color-brand); padding: var(--s-2) var(--s-2) var(--s-2) calc(var(--s-2) + var(--wall));
+    container-type: inline-size;
+  }
+  .sale-room__head { font-family: var(--font-display); font-weight: 700; font-size: var(--fs-20); line-height: var(--lh-head); }
+  .sale-room__mega { font-family: var(--font-display); font-weight: 800; font-size: clamp(2.5rem, 33cqi, var(--fs-mega)); line-height: .9; letter-spacing: -0.03em; margin-bottom: var(--s-1); }
+  .plate { display: grid; gap: var(--s-1); margin-top: auto; padding: var(--s-1); background: var(--color-bg); }
+  .plate__img { display: block; aspect-ratio: 1; overflow: hidden; background: var(--color-surface); }
+  .plate__img img { width: 100%; height: 100%; object-fit: cover; }
+  .plate__text { display: grid; gap: 2px; min-width: 0; }
+  .plate__name { font-size: var(--fs-14); line-height: 1.3; color: var(--color-text); }
+  .plate__price { font-family: var(--font-display); font-weight: 800; font-size: var(--fs-20); color: var(--color-accent); line-height: 1.1; }
+  .plate__old { font-size: var(--fs-14); color: var(--color-muted); }
+  .plate__off { color: var(--color-text); font-weight: 600; }
+  .plate { transition: transform var(--dur-fast) var(--ease-out); }
+  .room--sale:hover .plate, .room--sale:focus-visible .plate { transform: translateY(-4px); }
+
+  /* Small rooms */
+  .room--small { display: flex; flex-direction: column; gap: var(--s-1); overflow: hidden; }
+  .room--showrooms { grid-area: show; }
+  .room--delivery { grid-area: deli; }
+  .room__floor { position: absolute; inset: 0; background: var(--color-tint); opacity: 0; transition: opacity var(--dur-fast) var(--ease-out); }
+  .room__title, .room__lines { position: relative; }
+  .room__title { font-family: var(--font-display); font-weight: 700; font-size: var(--fs-20); line-height: var(--lh-head); }
+  .room__lines { display: grid; gap: 2px; font-size: var(--fs-14); color: var(--color-muted); }
+
+  /* Signature: the room opens — floor warms, threshold slides */
+  .room--small:hover .room__floor, .room--small:focus-visible .room__floor, .room--small:active .room__floor { opacity: 1; }
+  a.room:hover .door--bottom, a.room:focus-visible .door--bottom { transform: translateX(16px); }
+  .room--main:has(.hero__rooms:hover) .door--bottom { transform: translateX(16px); }
+  .room--sale:focus-visible, .room--small:focus-visible { outline-offset: -6px; }
+  .door { z-index: 4; }
+  .room--small .door--bottom, .door--outer { bottom: 0; }
+
+  @media (max-width: 600px) {
+    .plan { grid-template-areas: "main main" "sale sale" "show deli"; }
+    .plate { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: end; }
+  }
+  @media (min-width: 480px) {
+    .hero__cta-long { display: inline; }
+  }
+
+  @media (min-width: 768px) {
+    .hero { padding-block: var(--s-3) var(--s-12); }
+    .plan {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      grid-template-areas:
+        "main main main main main main main sale sale sale sale sale"
+        "main main main main main main main show show show deli deli";
+      grid-template-rows: minmax(0, 1fr) auto;
+    }
+    .room--main { justify-content: center; padding: var(--s-6) var(--s-4); gap: var(--s-3); }
+    .hero__cta { display: flex; flex-wrap: wrap; width: auto; }
+    .hero__cta .btn { padding-inline: 1.375rem; }
+    .hero__cta-num { display: inline; }
+    .hero__lead { order: -1; font-size: var(--fs-18); }
+    .room--main h1 { order: -2; }
+    .room--sale { padding: var(--s-3) var(--s-3) var(--s-3) calc(var(--s-3) + var(--wall)); }
+    .plate { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: end; gap: var(--s-2); }
+    .plate__price { font-size: clamp(1.25rem, 7cqi, 2.5rem); }
+    .room--small { padding: var(--s-3); }
+  }
+
+  @media (min-width: 1024px) {
+    .room--main { padding: var(--s-8) var(--s-6); }
+    .hero__lead { font-size: var(--fs-20); }
+    .sale-room__head { font-size: var(--fs-25); }
+    .plate__name { font-size: var(--fs-16); }
+    .room__title { font-size: var(--fs-25); }
+    .room__lines { font-size: var(--fs-16); }
+    .room--sale { min-height: 31rem; }
+  }
+
+  @media (min-width: 1200px) {
+    .room--main h1 { max-width: 18ch; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .plan__wall, .room::before, .room::after { animation: none; }
+  }
+</style>

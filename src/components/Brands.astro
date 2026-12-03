@@ -1,0 +1,38 @@
+---
+import FutureLink from "./FutureLink.astro";
+import { brands, FUTURE } from "../data/site";
+---
+<section id="brands" class="brands" aria-labelledby="brands-title">
+  <div class="container">
+    <div class="brands__head">
+      <h2 id="brands-title">44 виробники в одному магазині</h2>
+      <p>Меблі різних фабрик в одному каталозі: порівнюйте моделі й ціни без пошуку по десятках сайтів. Ось частина виробників.</p>
+    </div>
+    <ul class="brands__list">
+      {brands.map((b) => <li>{b}</li>)}
+    </ul>
+    <FutureLink note={FUTURE} class="future-link--door brands__all">Усі 44 виробники</FutureLink>
+  </div>
+</section>
+
+<style>
+  .brands { padding-block: var(--s-12); }
+  .brands__head { display: grid; gap: var(--s-2); margin-bottom: var(--s-6); }
+  .brands__head h2 { font-size: var(--fs-h2); font-weight: 800; }
+  .brands__head p { color: var(--color-muted); max-width: 52ch; }
+  .brands__list {
+    display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-1) 1.25em;
+    font-family: var(--font-display); font-weight: 700; font-size: var(--fs-25); line-height: 1.2;
+    padding-block: var(--s-4); border-block: var(--wall) solid var(--color-wall);
+  }
+  .brands__list li { display: inline-flex; align-items: center; }
+  .brands__list li::before {
+    content: ""; flex: none; width: 8px; height: 8px; margin-right: .5em; background: var(--color-brand);
+  }
+  .brands__all { margin-top: var(--s-3); }
+  @media (min-width: 1024px) {
+    .brands { padding-block: var(--s-16) var(--s-12); }
+    .brands__head { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: end; gap: var(--s-6); }
+    .brands__list { font-size: var(--fs-40); gap: var(--s-2) 1em; padding-block: var(--s-6); }
+  }
+</style>

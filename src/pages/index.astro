@@ -1,0 +1,73 @@
+---
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import Catalog from "../components/Catalog.astro";
+import Sale from "../components/Sale.astro";
+import Brands from "../components/Brands.astro";
+import Showrooms from "../components/Showrooms.astro";
+import Delivery from "../components/Delivery.astro";
+import Guarantee from "../components/Guarantee.astro";
+import Contacts from "../components/Contacts.astro";
+import MobileBar from "../components/MobileBar.astro";
+import Footer from "../components/Footer.astro";
+import { phones, email, socials } from "../data/site";
+
+const title = "Меблі у Львові з доставкою по Україні — Bristol";
+const description = "Меблі 44 виробників: вітальні, спальні, матраци, м'які меблі. Розпродаж до −42%, 2 шоуруми у Львові, доставка по Україні.";
+
+// JSON-LD (concept §8): Organization, two FurnitureStore, WebSite. No Offer / Review (no data, prices change).
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "#org",
+      name: "Меблі Bristol",
+      alternateName: "Магазин меблів «Bristol»",
+      telephone: phones.map((p) => p.href.replace("tel:", "")),
+      email: email.label,
+      sameAs: socials.map((s) => s.href),
+    },
+    {
+      "@type": "FurnitureStore",
+      name: "Bristol Стрийська",
+      parentOrganization: { "@id": "#org" },
+      telephone: "+380985178625",
+      address: { "@type": "PostalAddress", streetAddress: "вул. Стрийська, 4", addressLocality: "Сокільники", addressRegion: "Львівська область", addressCountry: "UA" },
+      openingHoursSpecification: [
+        { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], opens: "10:00", closes: "19:00" },
+      ],
+    },
+    {
+      "@type": "FurnitureStore",
+      name: "Відділ Bristol у ТЦ «Будинок меблів»",
+      parentOrganization: { "@id": "#org" },
+      telephone: "+380679376277",
+      address: { "@type": "PostalAddress", streetAddress: "вул. Любінська, 92, ТЦ «Будинок меблів», 2-й поверх", addressLocality: "Львів", addressCountry: "UA" },
+      openingHoursSpecification: [
+        { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "10:00", closes: "18:30" },
+        { "@type": "OpeningHoursSpecification", dayOfWeek: "Saturday", opens: "10:00", closes: "16:30" },
+      ],
+    },
+    { "@type": "WebSite", name: "Меблі Bristol", inLanguage: "uk" },
+  ],
+};
+---
+<Base lang="uk" title={title} description={description}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  <Header slot="header" />
+  <Hero />
+  <Catalog />
+  <Sale />
+  <Brands />
+  <Showrooms />
+  <Delivery />
+  <Guarantee />
+  <Contacts />
+  <Fragment slot="footer">
+    <Footer />
+    <MobileBar />
+  </Fragment>
+  <script src="../scripts/page.ts"></script>
+</Base>

@@ -1,0 +1,31 @@
+---
+import FutureLink from "./FutureLink.astro";
+import Logo from "./Logo.astro";
+import { FUTURE } from "../data/site";
+---
+<footer class="footer" data-rec="R-114">
+  <div class="container footer__in">
+    <a class="footer__logo" href="#top" aria-label="Bristol — магазин меблів, на початок сторінки"><Logo /></a>
+    <p class="footer__copy">© 2013–2026 Меблі Bristol, магазин меблів «Bristol»</p>
+    <ul class="footer__links">
+      <li><FutureLink note={FUTURE}>Блог</FutureLink></li>
+      <li><FutureLink note={FUTURE}>Політика конфіденційності</FutureLink></li>
+      <li><FutureLink note={FUTURE}>Умови використання</FutureLink></li>
+    </ul>
+  </div>
+</footer>
+
+<style>
+  .footer { padding-block: var(--s-4) calc(var(--s-4) + var(--bar-h)); }
+  .footer__in { display: grid; gap: var(--s-2); align-items: center; }
+  .footer__logo { display: inline-flex; align-items: center; width: 132px; min-height: 44px; }
+  .footer__copy { font-size: var(--fs-14); color: var(--color-muted); }
+  .footer__links { display: flex; flex-wrap: wrap; gap: 0 var(--s-3); font-size: var(--fs-14); }
+  .footer__links :global(.future-link) { min-height: 44px; }
+  .footer__links :global(.future-link__note[aria-hidden="true"]) { top: auto; bottom: calc(100% - .25rem); }
+
+  @media (min-width: 768px) {
+    .footer { padding-bottom: var(--s-4); }
+    .footer__in { grid-template-columns: auto 1fr auto; gap: var(--s-4); }
+  }
+</style>

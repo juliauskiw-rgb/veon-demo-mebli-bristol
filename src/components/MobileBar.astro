@@ -1,0 +1,29 @@
+---
+import Icon from "./Icon.astro";
+import { phone, viber } from "../data/site";
+---
+<div class="bar on-dark" data-bar data-rec="R-103,R-106,M-R002">
+  <a class="bar__btn bar__btn--call" href={phone.href} aria-label={`Подзвонити ${phone.label}`}><Icon name="phone" />Подзвонити</a>
+  <a class="bar__btn" href={viber.href} aria-label="Написати у Viber"><Icon name="viber" />Viber</a>
+</div>
+
+<style>
+  .bar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+    display: grid; grid-template-columns: 1fr 1fr; height: var(--bar-h);
+    background: var(--color-text); border-top: var(--wall) solid var(--color-text);
+    padding-bottom: env(safe-area-inset-bottom);
+    transition: transform 250ms var(--ease-out);
+  }
+  :global(.js) .bar:not(.is-shown) { transform: translateY(110%); }
+  .bar__btn {
+    display: flex; align-items: center; justify-content: center; gap: .5rem; min-height: 44px;
+    font-weight: 600; text-decoration: none; color: var(--color-bg);
+  }
+  .bar__btn svg { width: 20px; height: 20px; }
+  .bar__btn--call { background: var(--color-accent); color: var(--color-accent-ink); }
+  .bar__btn:active { opacity: .85; }
+  .bar__btn + .bar__btn { border-left: var(--wall) solid var(--color-muted); }
+  .bar__btn:focus-visible { outline-offset: -5px; }
+  @media (min-width: 768px) { .bar { display: none; } }
+</style>

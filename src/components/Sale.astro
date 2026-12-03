@@ -1,0 +1,29 @@
+---
+import SaleCard from "./SaleCard.astro";
+import { saleItems } from "../data/site";
+const [lead, ...rest] = saleItems;
+---
+<section id="sale" class="sale" aria-labelledby="sale-title">
+  <div class="container">
+    <div class="section-head">
+      <h2 id="sale-title">Розпродаж зі складу — до −42%</h2>
+      <p>Ціни станом на 3 грудня 2026 року. Наявність і тканину уточнюйте в менеджера, найшвидше у Viber.</p>
+    </div>
+    <div class="vitrine" data-reveal-group>
+      <SaleCard item={lead} lead />
+      <div class="vitrine__rest">
+        {rest.map((item, i) => <SaleCard item={item} delay={(i + 1) * 60} />)}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .sale { padding-block: var(--s-8); background: var(--color-surface); }
+  .vitrine { display: grid; grid-template-columns: minmax(0, 1fr); border: var(--wall-outer) solid var(--color-wall); background: var(--color-bg); }
+  .vitrine__rest { display: grid; grid-template-columns: minmax(0, 1fr); }
+  @media (min-width: 1024px) {
+    .sale { padding-block: var(--s-12); }
+    .vitrine { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  }
+</style>

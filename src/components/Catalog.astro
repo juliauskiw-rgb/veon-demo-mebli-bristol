@@ -1,0 +1,120 @@
+---
+import { Image } from "astro:assets";
+import FutureLink from "./FutureLink.astro";
+import { rooms, FUTURE } from "../data/site";
+---
+<section id="catalog" class="catalog" data-rec="R-102" aria-labelledby="catalog-title">
+  <div class="container">
+    <div class="section-head">
+      <h2 id="catalog-title">Оберіть кімнату — 10 розділів каталогу</h2>
+      <p>Каталог побудований так, як ви облаштовуєте житло: кімната за кімнатою.</p>
+    </div>
+
+    <div class="flat" data-reveal-group>
+      {rooms.map((r, i) => (
+        <article class:list={["rm", `rm--${r.area}`, { "rm--photo": !!r.product, "rm--type": !r.product }]} data-reveal style={`--reveal-delay:${i * 60}ms`}>
+          <span class="rm__floor" aria-hidden="true"></span>
+          <div class="rm__text">
+            <h3 class="rm__name">
+              <FutureLink note={FUTURE} class="rm__link">{r.name}</FutureLink>
+            </h3>
+            <p class="rm__subs">{r.subs.map((s, j) => (j && !/^[А-ЯІЇЄҐA-Z]{2}/.test(s) ? s.charAt(0).toLowerCase() + s.slice(1) : s)).join(", ")}</p>
+          </div>
+          {r.product && (
+            <figure class="rm__product">
+              <span class="rm__img">
+                <Image src={r.product.image} alt={r.product.alt} width={800} widths={[320, 480, 640, 800]} sizes="(min-width: 1024px) 34vw, (min-width: 768px) 46vw, 92vw" format="webp" quality={70} loading="lazy" />
+              </span>
+              <figcaption>{r.product.name}</figcaption>
+            </figure>
+          )}
+          <span class={`door door--${r.door}`} aria-hidden="true"></span>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .catalog { padding-block: var(--s-8) var(--s-12); }
+  .flat {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas:
+      "bed bed"
+      "liv sof"
+      "hal hal"
+      "mat war"
+      "dre dre"
+      "kid tab"
+      "off off";
+    border: var(--wall-outer) solid var(--color-wall);
+  }
+  .rm { position: relative; min-width: 0; display: flex; flex-direction: column; gap: var(--s-2); padding: var(--s-2); }
+  .rm::before, .rm::after { content: ""; position: absolute; z-index: 2; background: var(--color-wall); pointer-events: none; }
+  .rm::before { top: calc(var(--wall) / -2); left: 0; right: 0; height: var(--wall); }
+  .rm::after { left: calc(var(--wall) / -2); top: 0; bottom: 0; width: var(--wall); }
+  .rm--bed { grid-area: bed; } .rm--liv { grid-area: liv; } .rm--sof { grid-area: sof; }
+  .rm--hal { grid-area: hal; } .rm--mat { grid-area: mat; } .rm--war { grid-area: war; }
+  .rm--dre { grid-area: dre; } .rm--kid { grid-area: kid; } .rm--tab { grid-area: tab; } .rm--off { grid-area: off; }
+
+  .rm__floor { position: absolute; inset: 0; background: var(--color-tint); opacity: 0; transition: opacity var(--dur-fast) var(--ease-out); }
+  .rm__text, .rm__product { position: relative; }
+  .rm__text { display: grid; gap: var(--s-1); }
+  .rm__name { font-size: var(--fs-20); font-weight: 700; line-height: var(--lh-head); }
+  .rm__name :global(.rm__link) { color: var(--color-text); min-height: 44px; }
+  .rm__subs { font-size: var(--fs-14); color: var(--color-muted); max-width: 40ch; }
+  .rm__product { margin: 0; display: grid; gap: var(--s-1); }
+  .rm__img { display: block; aspect-ratio: 4 / 3; overflow: hidden; background: var(--color-surface); }
+  .rm__img img { width: 100%; height: 100%; object-fit: cover; }
+  .rm__product figcaption { font-size: var(--fs-14); color: var(--color-muted); }
+  .rm--type { justify-content: flex-end; min-height: 9rem; }
+
+  /* Signature: the room opens */
+  .rm:hover .rm__floor, .rm:focus-within .rm__floor, .rm:active .rm__floor { opacity: 1; }
+  .rm:hover .door--top, .rm:hover .door--bottom, .rm:focus-within .door--top, .rm:focus-within .door--bottom { transform: translateX(16px); }
+  .rm:hover .door--left, .rm:hover .door--right, .rm:focus-within .door--left, .rm:focus-within .door--right { transform: translateY(16px); }
+  .rm .door { z-index: 3; }
+
+  /* Corridor: hallway along the whole flat */
+  .rm--hal { flex-direction: row; align-items: center; justify-content: space-between; }
+  .rm--hal .rm__product { margin: 0; flex: 0 0 38%; }
+
+  @media (max-width: 767px) {
+    .rm--dre { flex-direction: row; align-items: center; justify-content: space-between; }
+    .rm--dre .rm__product { margin: 0; flex: 0 0 42%; }
+    .rm--off { min-height: 6rem; }
+  }
+  @media (min-width: 768px) {
+    .rm { padding: var(--s-3); }
+    .rm__name { font-size: var(--fs-25); }
+    .rm__subs { font-size: var(--fs-16); }
+    .flat {
+      grid-template-areas:
+        "bed liv"
+        "sof mat"
+        "hal hal"
+        "war dre"
+        "kid tab"
+        "off off";
+    }
+    .rm--hal .rm__product { flex-basis: 30%; }
+  }
+
+  @media (min-width: 1024px) {
+    .flat {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      grid-template-areas:
+        "bed bed bed bed bed liv liv liv liv sof sof sof"
+        "hal hal hal hal hal hal hal hal hal hal hal hal"
+        "mat mat mat mat mat war war war dre dre dre dre"
+        "kid kid kid kid tab tab tab tab off off off off";
+    }
+    .rm--hal { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: var(--s-4); }
+    .rm--hal .rm__product { flex-basis: auto; }
+    .rm--hal .rm__img { aspect-ratio: auto; height: 14rem; }
+    .rm--mat .rm__img, .rm--war .rm__img, .rm--dre .rm__img { aspect-ratio: auto; height: 17rem; }
+    .rm--bed .rm__img { aspect-ratio: 5 / 4; }
+    .rm--type { min-height: 11rem; }
+  }
+</style>

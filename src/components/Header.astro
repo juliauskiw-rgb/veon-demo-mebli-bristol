@@ -1,0 +1,127 @@
+---
+import Logo from "./Logo.astro";
+import Icon from "./Icon.astro";
+import { nav, phone, viber } from "../data/site";
+---
+<header class="header" data-rec="R-103,R-106,R-113">
+  <div class="header__in container">
+    <a class="header__logo" href="#top" aria-label="Bristol — магазин меблів, на початок сторінки">
+      <Logo />
+    </a>
+
+    <nav class="header__nav" aria-label="Розділи головної">
+      <ul>
+        {nav.map((n) => <li><a href={`#${n.id}`} data-nav={n.id}>{n.label}</a></li>)}
+      </ul>
+    </nav>
+
+    <div class="header__actions">
+      <a class="header__phone" href={phone.href} aria-label={`Подзвонити ${phone.label}`}>
+        <Icon name="phone" />
+        <span class="header__phone-num num">{phone.label}</span>
+      </a>
+      <a class="btn header__viber" href={viber.href} aria-label="Написати у Viber">
+        <Icon name="viber" />
+        <span class="header__viber-text">Viber</span>
+      </a>
+
+      <details class="menu">
+        <summary class="menu__toggle" aria-label="Меню">
+          <span class="menu__icon menu__icon--open"><Icon name="menu" size={24} /></span>
+          <span class="menu__icon menu__icon--close"><Icon name="close" size={24} /></span>
+        </summary>
+        <div class="menu__panel">
+          <nav aria-label="Меню">
+            <ul class="menu__rooms">
+              {nav.map((n) => <li><a href={`#${n.id}`}>{n.label}<span class="door door--right" aria-hidden="true"></span></a></li>)}
+            </ul>
+          </nav>
+          <div class="menu__actions">
+            <a class="btn btn--primary" href={phone.href}><Icon name="phone" />Подзвонити</a>
+            <a class="btn" href={viber.href}><Icon name="viber" />Viber</a>
+          </div>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>
+
+<style>
+  .header {
+    position: sticky; top: 0; z-index: 50;
+    background: var(--color-bg);
+    border-bottom: var(--wall) solid var(--color-wall);
+  }
+  .header__in { display: flex; align-items: center; gap: var(--s-2); height: calc(var(--header-h) - var(--wall)); }
+  .header__logo { display: inline-flex; align-items: center; flex: none; min-height: 44px; }
+  .header__logo :global(.logo) { width: 112px; }
+  .header__nav { display: none; margin-inline: auto; }
+  .header__nav ul { display: flex; gap: var(--s-3); }
+  .header__nav a {
+    position: relative; display: inline-flex; align-items: center; min-height: 44px;
+    font-size: var(--fs-16); font-weight: 400; text-decoration: none; color: var(--color-text);
+  }
+  .header__nav a::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 6px; height: 3px; background: var(--color-brand);
+    transform: scaleX(0); transform-origin: left; transition: transform var(--dur-fast) var(--ease-out);
+  }
+  .header__nav a:hover::after, .header__nav a[aria-current="true"]::after { transform: scaleX(1); }
+  .header__actions { display: flex; align-items: center; gap: var(--s-1); margin-left: auto; }
+  .header__phone {
+    display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-width: 44px; min-height: 44px;
+    font-weight: 600; text-decoration: none; color: var(--color-text);
+  }
+  .header__phone:hover { color: var(--color-accent); }
+  .header__phone-num { display: none; font-size: var(--fs-16); }
+  .header__viber { min-height: 44px; min-width: 44px; padding: 0 .75rem; }
+  .header__viber-text { display: none; }
+
+  .menu { position: static; }
+  .menu__toggle {
+    display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px;
+    list-style: none; cursor: pointer; border: var(--wall) solid transparent;
+  }
+  .menu__toggle::-webkit-details-marker { display: none; }
+  .menu__toggle:hover { border-color: var(--color-text); }
+  .menu__icon--close, .menu[open] .menu__icon--open { display: none; }
+  .menu[open] .menu__icon--close { display: inline-flex; }
+  .menu__panel {
+    position: fixed; inset: var(--header-h) 0 0 0; z-index: 49; overflow-y: auto;
+    display: flex; flex-direction: column; justify-content: space-between; gap: var(--s-4);
+    padding: var(--s-3) var(--space) var(--s-4);
+    background: var(--color-bg);
+  }
+  .menu__rooms { border: var(--wall-outer) solid var(--color-wall); }
+  .menu__rooms li + li { border-top: var(--wall) solid var(--color-wall); }
+  .menu__rooms a {
+    position: relative; display: flex; align-items: center; min-height: 56px; padding: 0 var(--s-2);
+    font-family: var(--font-display); font-weight: 700; font-size: var(--fs-20); text-decoration: none;
+    transition: background-color var(--dur-fast) var(--ease-out);
+  }
+  .menu__rooms a:hover, .menu__rooms a:active { background: var(--color-tint); }
+  .menu__rooms .door { --door-at: 16px; height: 24px; right: calc(var(--threshold) / -2 - var(--wall-outer) / 2); opacity: 0; transition: opacity var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out); }
+  .menu__rooms a:hover .door, .menu__rooms a:focus-visible .door, .menu__rooms a:active .door { opacity: 1; }
+  .menu__actions { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-1); }
+
+  @media (min-width: 380px) {
+    .header__logo :global(.logo) { width: 132px; }
+  }
+  @media (min-width: 480px) {
+    .header__logo :global(.logo) { width: 150px; }
+  }
+  @media (min-width: 768px) {
+    .header__phone-num { display: inline; }
+    .header__phone { padding-inline: .5rem; }
+    .header__viber-text { display: inline; }
+    .header__viber { padding: 0 1rem; }
+  }
+  @media (min-width: 1200px) {
+    .header__in { gap: var(--s-3); }
+    .header__nav { display: block; }
+    .header__actions { margin-left: 0; gap: var(--s-2); }
+    .menu { display: none; }
+  }
+  @media (min-width: 1200px) and (max-width: 1320px) {
+    .header__nav ul { gap: var(--s-2); }
+  }
+</style>

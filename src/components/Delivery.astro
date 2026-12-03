@@ -1,0 +1,103 @@
+---
+import Icon from "./Icon.astro";
+import FutureLink from "./FutureLink.astro";
+import { phone, viber, regionCities, FUTURE } from "../data/site";
+---
+<section id="delivery" class="delivery on-dark" data-rec="R-110,M-R003" aria-labelledby="delivery-title">
+  <div class="container">
+    <div class="section-head">
+      <h2 id="delivery-title">Доставка: Львівщина і вся Україна</h2>
+      <p>Умови залежать від того, де ви живете. Вартість саме до вас розрахує менеджер.</p>
+    </div>
+
+    <div class="dl-tabs" role="tablist" aria-label="Регіон доставки" hidden>
+      <button type="button" role="tab" id="tab-lviv" aria-controls="panel-lviv" aria-selected="true">Львів і область</button>
+      <button type="button" role="tab" id="tab-ua" aria-controls="panel-ua" aria-selected="false" tabindex="-1">Уся Україна</button>
+    </div>
+
+    <div class="dl-panels">
+      <div class="dl-panel is-active" id="panel-lviv" role="region" aria-labelledby="h-lviv">
+        <h3 id="h-lviv">Львів і область</h3>
+        <ul class="dl-facts">
+          <li><span class="dl-facts__k num">600 грн</span><span>доставка по Львову (радіус 15 км від центру) для замовлень до 50 000 грн</span></li>
+          <li><span class="dl-facts__k">Безкоштовно</span><span>по Львову для замовлень від 50 000 грн</span></li>
+          <li><span class="dl-facts__k num">+30 грн/км</span><span>за межі Львова, нашим транспортом</span></li>
+          <li><span class="dl-facts__k">Окремо</span><span>збірка, монтаж і підйом на поверх, за додаткову оплату</span></li>
+        </ul>
+        <p class="dl-cities"><span>Возимо нашим транспортом, зокрема, у 14 міст області:</span> {regionCities.join(", ")}.</p>
+      </div>
+
+      <div class="dl-panel" id="panel-ua" role="region" aria-labelledby="h-ua">
+        <h3 id="h-ua">Уся Україна</h3>
+        <ul class="dl-facts">
+          <li><span class="dl-facts__k">Узгодження</span><span>менеджер підтверджує наявність і дату</span></li>
+          <li><span class="dl-facts__k">Самовивіз</span><span>у вашому місті, після узгодження з менеджером</span></li>
+          <li><span class="dl-facts__k">Доставка</span><span>залежить від виробника конкретного товару</span></li>
+          <li><span class="dl-facts__k">Збірка</span><span>лише у Львові та Львівській області</span></li>
+        </ul>
+        <p class="dl-cities">Наприклад, покупці з Дубна забирають замовлення самовивозом у своєму місті після узгодження з менеджером.</p>
+        <FutureLink note={FUTURE} class="future-link--door">Меблі у вашому місті</FutureLink>
+      </div>
+    </div>
+
+    <div class="dl-cta">
+      <p>Розрахувати доставку до вас — подзвоніть або напишіть.</p>
+      <div class="dl-cta__btns">
+        <a class="btn btn--primary" href={phone.href}><Icon name="phone" />Подзвонити<span class="num dl-cta__num"> {phone.label}</span></a>
+        <a class="btn btn--on-dark" href={viber.href}><Icon name="viber" />Viber</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .delivery { padding-block: var(--s-8); background: var(--color-text); color: var(--color-bg); }
+  .delivery .section-head p { color: var(--color-wall-soft); }
+  .dl-tabs { display: grid; grid-template-columns: 1fr 1fr; border: var(--wall) solid var(--color-bg); margin-bottom: var(--s-3); }
+  .dl-tabs[hidden] { display: none; }
+  .dl-tabs button {
+    min-height: var(--tap); border: 0; background: transparent; color: var(--color-bg); font-weight: 600; cursor: pointer;
+    position: relative; transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+  }
+  .dl-tabs button + button { border-left: var(--wall) solid var(--color-bg); }
+  .dl-tabs button[aria-selected="true"] { background: var(--color-bg); color: var(--color-text); }
+  .dl-tabs button:hover:not([aria-selected="true"]) { color: var(--color-on-dark-accent); }
+  .dl-tabs button:focus-visible { outline-offset: -5px; outline-color: var(--color-brand); }
+
+  .dl-panels { display: grid; gap: var(--s-6); }
+  .dl-panel { display: grid; align-content: start; gap: var(--s-3); }
+  .dl-panel h3 { font-size: var(--fs-25); font-weight: 700; }
+  .dl-facts { display: grid; border-top: var(--wall) solid var(--color-muted); }
+  .dl-facts li { display: grid; gap: .25rem; padding-block: var(--s-2); border-bottom: var(--wall) solid var(--color-muted); }
+  .dl-facts__k { font-family: var(--font-display); font-weight: 700; font-size: var(--fs-20); color: var(--color-on-dark-accent); }
+  .dl-cities { color: var(--color-wall-soft); font-size: var(--fs-16); }
+  .dl-cities span { color: var(--color-bg); }
+
+  .dl-cta { display: grid; gap: var(--s-2); margin-top: var(--s-6); padding-top: var(--s-4); border-top: var(--wall-outer) solid var(--color-bg); }
+  .dl-cta p { font-family: var(--font-display); font-weight: 700; font-size: var(--fs-25); line-height: var(--lh-head); }
+  .dl-cta__btns { display: flex; flex-wrap: wrap; gap: var(--s-1); }
+  .dl-cta__num { display: none; }
+
+  /* Mobile with scripting: tabs with a cross-fade (effect 4). Panels share one cell, so height never jumps. */
+  @media (max-width: 767px) {
+    :global(.js) .dl-panels { grid-template-areas: "p"; }
+    :global(.js) .dl-panel { grid-area: p; opacity: 0; visibility: hidden; transition: opacity 250ms var(--ease-out), visibility 0s linear 250ms; }
+    :global(.js) .dl-panel.is-active { opacity: 1; visibility: visible; transition: opacity 250ms var(--ease-out), visibility 0s; }
+    :global(.js) .dl-panel h3 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  }
+  @media (min-width: 480px) {
+    .dl-cta__num { display: inline; }
+  }
+  @media (min-width: 768px) {
+    .delivery { padding-block: var(--s-12); }
+    .dl-tabs { display: none !important; }
+    .dl-panels { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0; border: var(--wall) solid var(--color-muted); }
+    .dl-panel { padding: var(--s-4); }
+    .dl-panel + .dl-panel { border-left: var(--wall) solid var(--color-muted); }
+    .dl-facts li { grid-template-columns: minmax(7.5rem, 0.4fr) minmax(0, 1fr); gap: var(--s-2); align-items: baseline; }
+    .dl-cta { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+  }
+  @media (min-width: 1024px) {
+    .dl-panel { padding: var(--s-6); }
+  }
+</style>

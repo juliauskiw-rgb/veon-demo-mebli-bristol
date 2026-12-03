@@ -1,0 +1,57 @@
+---
+import Icon from "./Icon.astro";
+import { showrooms, viber } from "../data/site";
+---
+<section id="showrooms" class="showrooms" data-rec="R-104" aria-labelledby="showrooms-title">
+  <div class="container">
+    <div class="section-head">
+      <h2 id="showrooms-title">Два шоуруми у Львові та Сокільниках</h2>
+      <p>Меблі можна подивитися й випробувати наживо. Уточніть наявність моделі перед візитом.</p>
+    </div>
+    <div class="floor">
+      {showrooms.map((s) => (
+        <article class="sr">
+          <h3 class="sr__name">{s.name}</h3>
+          <p class="sr__addr"><span>{s.place},</span> <span>{s.street}</span></p>
+          <p class="sr__landmark">{s.landmark}</p>
+          <dl class="sr__hours">
+            {s.hours.map((h) => <div><dt>{h.days}</dt><dd class="num">{h.time}</dd></div>)}
+          </dl>
+          <p class="sr__phone"><a href={s.phone.href} class="num" aria-label={`Подзвонити ${s.phone.label}`}><Icon name="phone" />{s.phone.label}</a></p>
+          <div class="sr__actions">
+            <a class="btn btn--primary" href={s.map} target="_blank" rel="noopener noreferrer" aria-label={`Маршрут: ${s.place}, ${s.street} (карта в новій вкладці)`}><Icon name="pin" />Маршрут</a>
+            <a class="btn" href={viber.href}><Icon name="viber" />Уточнити наявність</a>
+          </div>
+          <span class="door door--bottom" aria-hidden="true"></span>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .showrooms { padding-block: var(--s-8) var(--s-12); }
+  .floor { display: grid; grid-template-columns: minmax(0, 1fr); border: var(--wall-outer) solid var(--color-wall); }
+  .sr { position: relative; display: flex; flex-direction: column; gap: var(--s-2); padding: var(--s-3) var(--s-2) var(--s-4); }
+  .sr::before, .sr::after { content: ""; position: absolute; background: var(--color-wall); pointer-events: none; }
+  .sr::before { top: calc(var(--wall) / -2); left: 0; right: 0; height: var(--wall); }
+  .sr::after { left: calc(var(--wall) / -2); top: 0; bottom: 0; width: var(--wall); }
+  .sr .door { bottom: calc(var(--threshold) / -2 - var(--wall-outer) / 2); }
+  .sr__name { font-family: var(--font-body); font-size: var(--fs-16); font-weight: 600; color: var(--color-muted); }
+  .sr__addr { font-family: var(--font-display); font-weight: 800; font-size: var(--fs-40); line-height: var(--lh-head); }
+  .sr__addr span { display: inline-block; }
+  .sr__landmark { color: var(--color-muted); }
+  .sr__hours { display: grid; gap: .25rem; padding-block: var(--s-2); border-block: var(--wall) solid var(--color-surface); }
+  .sr__hours div { display: flex; justify-content: space-between; gap: var(--s-2); max-width: 22rem; }
+  .sr__hours dt { font-weight: 600; }
+  .sr__phone a { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; font-weight: 600; font-size: var(--fs-20); text-decoration: none; }
+  .sr__phone a:hover { color: var(--color-accent); }
+  .sr__actions { display: flex; flex-wrap: wrap; gap: var(--s-1); margin-top: auto; }
+  @media (max-width: 479px) {
+    .sr__actions .btn { flex: 1 1 100%; }
+  }
+  @media (min-width: 768px) {
+    .floor { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .sr { padding: var(--s-6) var(--s-6) var(--s-6); }
+  }
+</style>

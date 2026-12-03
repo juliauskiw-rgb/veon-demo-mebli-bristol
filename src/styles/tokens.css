@@ -1,0 +1,73 @@
+/* Hallmark · shape: plan-of-rooms · genre: editorial · theme: custom · job: buy · idea: "Головна накреслена лінією логотипа Bristol як план квартири: кімнати є розділами каталогу, а двері в стінах ведуть до дзвінка, шоуруму, доставки" · vibe: "креслярський план, чесні ціни, двері до розмови"
+ * paper: #FAFAFC · accent: #F24956 / #C42A3F · display: Fixel Display · body: Fixel Text · hero: фрагмент плану на всю ширину — велика кімната з H1 і дзвінком/Viber, коралова кімната розпродажу з реальним ліжком і ціною, дві малі кімнати шоурумів і доставки · nav: один рядок, логотип, 7 якорів, телефон і Viber; мобільна — повноекранний план із 7 кімнат · footer: світлий, вихідні двері — номер великим кеглем, адреси з годинами · imagery: the product · signature: план квартири, де кожна кімната відчиняється — підлога теплішає кораловим, поріг дверей розсувається
+ * axes: light/grotesk-heavy/chromatic-red · posture: committed · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: E (expression), the plan is carried by real 2px/4px walls, doors with coral thresholds and the drawing of walls in the hero rather than by decoration */
+/* Hallmark · answered F19 · concept.md fixes Fixel Display 700/800 for heads and Fixel Text 400/600 for text; Medium 500 was dropped, four weights remain by the approved type system */
+/* Hallmark · answered F4 · the only filled primary is the coral call button; the selected delivery tab and the phone bar are state and a repeat of the same call action, not a second recipe */
+/* Client design tokens: from design/concept.md (veon-concept: colors, fonts). Breakpoints (media queries cannot read vars): 480 · 768 · 1024 · 1200. */
+:root {
+  /* colour */
+  --color-bg: #FAFAFC;
+  --color-surface: #F0F0F3;
+  --color-text: #222330;
+  --color-muted: #5C5E6B;
+  --color-brand: #F24956;
+  --color-accent: #C42A3F;
+  --color-accent-hover: #A82135;
+  --color-tint: #FDE9EC;
+  --color-on-dark-accent: #FF8A97;
+  --color-on-accent: var(--color-bg);
+  --color-accent-ink: var(--color-on-accent);
+  --color-wall: var(--color-text);
+  --color-wall-soft: #B9BAC4;
+  --color-focus: var(--color-text);
+  --color-focus-dark: var(--color-bg);
+
+  /* type */
+  --font-display: "Fixel Display", system-ui, sans-serif;
+  --font-body: "Fixel Text", system-ui, sans-serif;
+  --fs-14: 0.875rem;
+  --fs-16: 1rem;
+  --fs-18: 1.125rem;
+  --fs-20: 1.25rem;
+  --fs-25: clamp(1.25rem, 1.1rem + 0.5vw, 1.5625rem);
+  --fs-40: clamp(1.75rem, 1.3rem + 1.4vw, 2.5rem);
+  --fs-h2: clamp(1.75rem, 1.2rem + 1.9vw, 2.75rem);
+  --fs-h1: clamp(2.125rem, 1.35rem + 2.9vw, 4rem);
+  --fs-mega: clamp(3.5rem, 2.2rem + 5.2vw, 7.5rem);
+  --lh-tight: 1.04;
+  --lh-head: 1.1;
+  --lh-body: 1.55;
+
+  /* lines of the plan */
+  --wall: 2px;
+  --wall-outer: 4px;
+  --door: 48px;
+  --threshold: 4px;
+  --radius: 0;
+
+  /* space (4/8 rhythm) */
+  --s-1: 0.5rem;
+  --s-2: 1rem;
+  --s-3: 1.5rem;
+  --s-4: 2rem;
+  --s-6: 3rem;
+  --s-8: 4rem;
+  --s-12: 6rem;
+  --s-16: 8rem;
+  --space: clamp(1.25rem, 5vw, 4rem);
+  --gutter: 1.5rem;
+  --container: 1360px;
+  --header-h: 72px;
+  --bar-h: 64px;
+  --tap: 52px;
+
+  /* motion */
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur: 500ms;
+  --dur-fast: 200ms;
+  --dur-draw: 700ms;
+}
+@media (max-width: 767px) {
+  :root { --header-h: 56px; --dur-draw: 450ms; }
+}
